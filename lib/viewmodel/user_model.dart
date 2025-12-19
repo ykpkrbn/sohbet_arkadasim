@@ -6,6 +6,7 @@ import '../locator.dart';
 import '../model/konusma.dart';
 import '../model/mesaj.dart';
 import '../model/user.dart';
+import '../notification_handler.dart';
 import '../repository/user_repository.dart';
 import '../services/auth_base.dart';
 
@@ -112,7 +113,9 @@ class UserModel with ChangeNotifier implements AuthBase {
       final AppUser? user =
       await _userRepository.signInWithGoogle();
       _setUser(user); // 🔥 KRİTİK SATIR
-
+      if (user != null) {
+        await NotificationHandler().initializeWithUser();
+      }
       return _user;
     } catch (e) {
       debugPrint("google login hata: $e");

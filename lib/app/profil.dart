@@ -85,7 +85,7 @@ class _ProfilPageState extends State<ProfilPage> {
             onPressed: () => _cikisIcinOnayIste(context),
             child: const Text(
               "Çıkış",
-              style: TextStyle(color: Colors.white, fontSize: 18),
+              style: TextStyle(color: Colors.red, fontSize: 18),
             ),
           )
         ],
@@ -157,6 +157,7 @@ class _ProfilPageState extends State<ProfilPage> {
                 },
               ),
             ),
+
           ],
         ),
       ),

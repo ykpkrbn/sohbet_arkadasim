@@ -72,67 +72,38 @@ class FirebaseAuthService implements AuthBase {
     try {
       await initSignIn();
 
-      final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
-
+      final googleUser = await _googleSignIn.authenticate();
       final idToken = googleUser.authentication.idToken;
-      final authorizationClient = googleUser.authorizationClient;
 
-      GoogleSignInClientAuthorization? authorization = await authorizationClient.
-      authorizationForScopes(
+      final authorization =
+      await googleUser.authorizationClient.authorizationForScopes(
         ['email', 'profile'],
       );
 
-      final accessToken = authorization?.accessToken;
-
-      if (accessToken == null) {
-        final authorization2 =
-        await authorizationClient.authorizationForScopes(
-          ['email', 'profile'],
-        );
-
-        if (authorization2 == null) {
-          throw FirebaseAuthException(code: 'error', message: 'error');
-        }
-        authorization = authorization2;
-      }
-
       final credential = GoogleAuthProvider.credential(
-        accessToken: accessToken,
+        accessToken: authorization?.accessToken,
         idToken: idToken,
       );
 
-      final UserCredential userCredential = await _firebaseAuth.signInWithCredential(credential);
+      final userCredential =
+      await _firebaseAuth.signInWithCredential(credential);
 
-      final User? user = userCredential.user;
+      final user = userCredential.user;
       if (user == null) return null;
 
-      final userDoc =
-      FirebaseFirestore.instance.collection('users').doc(user.uid);
-      final docSnapshot = await userDoc.get();
-
-      if (!docSnapshot.exists) {
-        await userDoc.set({
-          'uid': user.uid,
-          'email': user.email ?? '',
-          'name': user.displayName ?? '',
-          'photoUrl': user.photoURL ?? '',
-          'provider': 'google',
-          'createdAt': FieldValue.serverTimestamp(),
-        });
-      }
-
-      /// 🔥 BURASI ÖNEMLİ — AppUser DÖNDÜRÜYORUZ
       return AppUser(
         userId: user.uid,
         email: user.email ?? '',
-        userName: user.displayName ?? "Google Kullanıcısı",
-        profilURL: user.photoURL ?? '',
+        userName: user.displayName ?? 'Google Kullanıcısı',
+        profilURL: user.photoURL ??
+            'https://i.pravatar.cc/300',
       );
     } catch (e) {
       print('🔥 Google SignIn Error: $e');
       return null;
     }
   }
+
 
 
   /// Facebook ile giriş
