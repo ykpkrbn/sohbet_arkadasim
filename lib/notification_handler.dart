@@ -83,21 +83,40 @@ class NotificationHandler {
     FirebaseMessaging.onMessageOpenedApp.listen(_handleMessageOpen);
   }
 
+
+
+
+
   /// ================================
   /// TOKEN SAVE
   /// ================================
   Future<void> _saveToken({String? token}) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) return;
 
-    final fcmToken = token ?? await _fcm.getToken();
-    if (fcmToken == null) return;
+      final fcmToken = token ?? await _fcm.getToken();
+      if (fcmToken == null) return;
 
-    await FirebaseFirestore.instance
-        .collection("tokens")
-        .doc(user.uid)
-        .set({"token": fcmToken});
+      await FirebaseFirestore.instance
+          .collection("tokens")
+          .doc(user.uid)
+          .set({
+        "token": fcmToken,
+        "updatedAt": FieldValue.serverTimestamp(),
+        "platform": Theme.of(_context).platform.name,
+      });
+
+      debugPrint("✅ FCM token kaydedildi");
+    } catch (e) {
+      debugPrint("🔥 FCM token kaydedilemedi: $e");
+    }
   }
+
+  Future<void> initializeWithUser() async {
+    await _saveToken();
+  }
+
 
   /// ================================
   /// SHOW LOCAL NOTIFICATION

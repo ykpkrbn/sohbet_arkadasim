@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
-
 
 import '../locator.dart';
 import '../model/mesaj.dart';
@@ -92,6 +90,10 @@ class ChatViewModel with ChangeNotifier {
     );
 
     if (getirilenMesajlar.isNotEmpty) {
+      for (var mesaj in getirilenMesajlar) {
+        mesaj.bendenMi = mesaj.kimden == currentUser.userId;
+      }
+
       _tumMesajlar.addAll(getirilenMesajlar);
       _listeyeEklenenIlkMesaj ??= _tumMesajlar.first;
     }
@@ -137,6 +139,8 @@ class ChatViewModel with ChangeNotifier {
       if (anlikData.isEmpty) return;
 
       final yeniMesaj = anlikData.first;
+      yeniMesaj.bendenMi =
+          yeniMesaj.kimden == currentUser.userId;
 
       if (_listeyeEklenenIlkMesaj == null ||
           _listeyeEklenenIlkMesaj!.date.millisecondsSinceEpoch !=

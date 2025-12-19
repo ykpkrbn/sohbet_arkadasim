@@ -4,7 +4,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// AppUser modeli, uygulamadaki kullanıcıyı temsil eder.
 /// Firestore'daki users koleksiyonuna karşılık gelir.
 class AppUser {
-
   /// Kullanıcının benzersiz ID bilgisi (Firebase Auth UID)
   final String userId;
 
@@ -40,13 +39,14 @@ class AppUser {
     Timestamp? createdAt,
     Timestamp? updatedAt,
     int? seviye,
-  })  : userName = userName ??
-      email.substring(0, email.indexOf('@')) + _randomSayiUret(),
-        profilURL = profilURL ??
-            'https://emrealtunbilek.com/wp-content/uploads/2016/10/apple-icon-72x72.png',
-        createdAt = createdAt ?? Timestamp.now(),
-        updatedAt = updatedAt ?? Timestamp.now(),
-        seviye = seviye ?? 1;
+  }) : userName = userName ?? _generateUsernameFromEmail(email),
+
+       profilURL =
+           profilURL ??
+           'https://emrealtunbilek.com/wp-content/uploads/2016/10/apple-icon-72x72.png',
+       createdAt = createdAt ?? Timestamp.now(),
+       updatedAt = updatedAt ?? Timestamp.now(),
+       seviye = seviye ?? 1;
 
   // -------------------------------------------------
   // 🔹 Firestore işlemleri
@@ -89,11 +89,7 @@ class AppUser {
     required String userId,
     required String profilURL,
   }) {
-    return AppUser(
-      userId: userId,
-      email: '',
-      profilURL: profilURL,
-    );
+    return AppUser(userId: userId, email: '', profilURL: profilURL);
   }
 
   // -------------------------------------------------
@@ -121,5 +117,12 @@ class AppUser {
   static String _randomSayiUret() {
     final int rastgeleSayi = Random().nextInt(999999);
     return rastgeleSayi.toString();
+  }
+
+  static String _generateUsernameFromEmail(String email) {
+    if (email.contains('@')) {
+      return email.substring(0, email.indexOf('@')) + _randomSayiUret();
+    }
+    return 'user_${_randomSayiUret()}';
   }
 }
