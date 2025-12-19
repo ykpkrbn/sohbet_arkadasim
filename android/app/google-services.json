@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "535394484092",
+    "project_id": "sohbetarkadasimm",
+    "storage_bucket": "sohbetarkadasimm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535394484092:android:e88d991da50bec55cfaef9",
+        "android_client_info": {
+          "package_name": "com.semauysal.sohbet_arkadasim"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "535394484092-bu2okh92acq73jcfr8vo7incip597kbg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.semauysal.sohbet_arkadasim",
+            "certificate_hash": "3f3d43ef18e213e21efb335dfdf6f5703e4938c3"
+          }
+        },
+        {
+          "client_id": "535394484092-ha01sjvnj6j4l5562qvordfqp2ehl53r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXxaKJxhKrhL1nacBCc5hw1V5EvnG0tTs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "535394484092-ha01sjvnj6j4l5562qvordfqp2ehl53r.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "535394484092-vt004fnv4k4pmdfrp31l4o7cobc08m5p.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.semauysal.sohbetArkadasim"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

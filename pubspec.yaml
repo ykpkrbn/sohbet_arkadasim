@@ -1,0 +1,110 @@
+name: sohbet_arkadasim
+description: "A new Flutter project."
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Buradaki paketler Firebase altyapısı ile ilgili paketlerdir.
+  # Uygulamanın Firebase ile haberleşmesini, kullanıcı yönetimini,
+  # veritabanı işlemlerini, dosya depolamayı ve bildirim göndermeyi sağlar.
+  firebase_core: ^4.3.0          # Firebase'i uygulama ayağa kalkarken initialize etmek için kullanılır. Diğer tüm Firebase paketleri bunun üzerine çalışır.
+  firebase_auth: ^6.1.3          # Kullanıcı kayıt, giriş, çıkış ve oturum yönetimi için kullanılır (email/şifre, Google, Facebook vb.).
+  cloud_firestore: ^6.1.1        # Firebase'in NoSQL veritabanı olan Firestore ile veri okuma-yazma işlemleri için kullanılır.
+  firebase_storage: ^13.0.5      # Resim, video ve dosya gibi medyaların Firebase'e yüklenmesi ve indirilmesi için kullanılır.
+  firebase_messaging: ^16.1.0    # Firebase Cloud Messaging (FCM) ile push notification göndermek ve cihaz token'ı almak için kullanılır.
+
+  # Get_it paketi dependency injection (bağımlılık yönetimi) için kullanılır.
+  # Servisleri ve controller'ları tek bir merkezden yönetmeyi sağlar.
+  # Kod tekrarını azaltır ve test edilebilirliği artırır.
+  get_it: ^9.2.0
+
+  # Provider paketi state management için kullanılır.
+  # Uygulama genelinde state (durum) yönetimini sağlar.
+  # UI ile veri arasındaki senkronizasyonu kolaylaştırır.
+  provider: ^6.1.5+1
+
+  # Path provider paketini cihazın dosya sistemine erişmek için ekledik.
+  # Uygulamanın geçici veya kalıcı dizin yollarını almak için kullanılır.
+  # Dosya kaydetme, okuma ve önbellekleme işlemlerinde gereklidir.
+  path_provider: ^2.1.5
+
+  # Google hesabı ile giriş yapmak için kullanılır.
+  # Firebase Auth ile birlikte çalışarak Google Sign-In işlemini gerçekleştirir.
+  google_sign_in: ^7.2.0
+
+  # Facebook hesabı ile giriş yapmak için kullanılır.
+  # Facebook SDK entegrasyonu sağlar ve Firebase Auth ile bağlantılı çalışır.
+  flutter_facebook_auth: ^7.1.2
+
+  # Kameradan veya galeriden resim seçmek için kullanılır.
+  # Profil fotoğrafı seçme veya fotoğraf çekme işlemlerinde kullanılır.
+  image_picker: ^1.2.1
+
+  # Tarih, saat, sayı ve para formatlama işlemleri için kullanılır.
+  # Lokalizasyon (dil ve bölgeye göre formatlama) sağlar.
+  intl: ^0.20.2
+
+  # Tarihleri "5 dakika önce", "2 gün önce" gibi okunabilir hale getirmek için kullanılır.
+  # Özellikle mesaj ve işlem geçmişi ekranlarında tercih edilir.
+  timeago: ^3.7.1
+
+  # Uygulama içi (local) bildirimler göndermek için kullanılır.
+  # Zamanlanmış bildirimler ve anlık yerel bildirimler oluşturmayı sağlar.
+  flutter_local_notifications: ^19.5.0
+
+  # HTTP istekleri atmak için kullanılır.
+  # REST API'ler ile GET, POST, PUT, DELETE gibi işlemleri yapmak için tercih edilir.
+  http: ^1.6.0
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/images/
+  #   - images/a_dot_ham.jpeg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
