@@ -52,14 +52,15 @@ android {
         }
         debug {
             // debug için özel imza vermeye gerek yok
-            signingConfig = signingConfigs.getByName("release")
         }
     }
 }
 
 dependencies {
     implementation("com.google.firebase:firebase-auth:23.0.8")
-    implementation("com.google.android.gms:play-services-auth:20.6.0")
+    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.android.gms:play-services-auth:22.0.0")
 
     // Java 8+ API desteği (Facebook SDK için gerekli)
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")

@@ -38,9 +38,11 @@ class FirebaseAuthService implements AuthBase {
   @override
   Future<bool> signOut() async {
     try {
+      await _googleSignIn.disconnect();
       await _googleSignIn.signOut();
       await FacebookAuth.instance.logOut();
       await _firebaseAuth.signOut();
+      isInitialize = false;
       return true;
     } catch (e) {
       print("🔥 signOut hata: $e");
@@ -60,11 +62,11 @@ class FirebaseAuthService implements AuthBase {
     }
   }
 
-  static Future<void> initSignIn() async {
+  static Future<void> _initSignIn() async {
     if (!isInitialize) {
       await _googleSignIn.initialize(
         serverClientId:
-            '535394484092-ha01sjvnj6j4l5562qvordfqp2ehl53r.apps.googleusercontent.com',
+            '36785847668-oag4h9rojse41es6mcp5qnr5umf27g2r.apps.googleusercontent.com',
       );
     }
     isInitialize = true;
@@ -74,22 +76,36 @@ class FirebaseAuthService implements AuthBase {
   @override
   Future<AppUser?> signInWithGoogle() async {
     try {
-      await initSignIn();
+      await _initSignIn();
 
-      final googleUser = await _googleSignIn.authenticate();
+      final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
       final idToken = googleUser.authentication.idToken;
+      final authorizationClient = googleUser.authorizationClient;
 
-      final authorization = await googleUser.authorizationClient
+      GoogleSignInClientAuthorization? authorization = await authorizationClient
           .authorizationForScopes(['email', 'profile']);
 
+      final accessToken = authorization?.accessToken;
+
+      if (accessToken == null) {
+        final authorization2 = await authorizationClient.authorizationForScopes(
+          ['email', 'profile'],
+        );
+
+        if (authorization2?.accessToken == null) {
+          throw FirebaseAuthException(code: 'error', message: 'error');
+        }
+
+        authorization = authorization2;
+      }
+
       final credential = GoogleAuthProvider.credential(
-        accessToken: authorization?.accessToken,
+        accessToken: accessToken,
         idToken: idToken,
       );
 
-      final userCredential = await _firebaseAuth.signInWithCredential(
-        credential,
-      );
+      final UserCredential userCredential = await _firebaseAuth
+          .signInWithCredential(credential);
 
       final user = userCredential.user;
       if (user == null) return null;
@@ -129,8 +145,9 @@ class FirebaseAuthService implements AuthBase {
         accessToken.tokenString,
       );
 
-      final userCredential =
-      await _firebaseAuth.signInWithCredential(credential);
+      final userCredential = await _firebaseAuth.signInWithCredential(
+        credential,
+      );
 
       return _userFromFirebase(userCredential.user);
     } catch (e, s) {
@@ -139,7 +156,6 @@ class FirebaseAuthService implements AuthBase {
       return null;
     }
   }
-
 
   /// Email & Şifre ile kullanıcı oluşturma
   @override

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
+    <string name="app_name">Sohbet Arkadaşım</string>
+    <string name="fb_login_protocol_scheme">fb1768214510492433</string>
     <string name="facebook_app_id">1768214510492433</string>
     <string name="facebook_client_token">837a604d145a36ca532ec44db6fabca5</string>
 
